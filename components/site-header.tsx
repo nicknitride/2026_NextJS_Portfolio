@@ -26,9 +26,14 @@ export default function SiteHeader() {
         const current = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (current) setActiveId(current.target.id)
+        if (current) {
+          setActiveId(current.target.id)
+          console.log("ACTIVE: "+current.target.id)
+        }
       },
-      { rootMargin: '-35% 0px -55%', threshold: [0.05, 0.2, 0.5] },
+      // { rootMargin: '-35% 0px -55%', threshold: [0.05, 0.2, 0.5] },
+      // {rootMargin: '0px', threshold: 0}
+      {rootMargin: '-20% 0px -60%', threshold: 0},
     )
 
     sections.forEach((section) => observer.observe(section))

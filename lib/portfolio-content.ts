@@ -53,17 +53,17 @@ export const portfolioContent = {
   },
   navigation: {
     projects: 'View Projects',
-    linkedin: "Let's Connect",
+    linkedin: 'Open LinkedIn',
     linkedinUrl: 'https://www.linkedin.com/in/nicholo-pardines-303501364',
   },
   hero: {
-    headingStart: 'Software Engineer @ GCash',
+    headingStart: 'Software Engineer · Fintech',
     upperText: 'Software Engineer | Spring Boot | React | Linux',
-    headlineBefore: 'Building ',
-    headlineAccent: 'reliable systems',
-    headlineAfter: ' for real-world products.',
+    headlineBefore: 'I build ',
+    headlineAccent: 'Spring Boot and React systems',
+    headlineAfter: ' for fintech products.',
     summary:
-      'Building secure, practical web solutions with React, TypeScript, and Java services.',
+      'React, TypeScript, and Java in fintech. Recent work covers OAuth, REST APIs, and release tooling.',
     specialties: ['OAuth / JWT', 'REST APIs', 'React + TypeScript'],
     terminal: {
       windowTitle: 'portfolio@main',
@@ -119,8 +119,8 @@ export const portfolioContent = {
     eyebrow: '01 / Profile',
     title: 'About',
     paragraphs: [
-      'My work centers around building maintainable web applications and backend systems with a focus on security, scalability, and practical business requirements.',
-      'I enjoy turning requirements, API specifications, and user needs into maintainable software with a strong foundation in functional design and client requirement analysis.',
+      'I write web apps and backend services that stay readable after the first release. Day to day that means auth, APIs, and shipping changes without breaking existing flows.',
+      'I take API specs, sequence diagrams, and product requirements and turn them into working software, with clear interfaces and careful requirement analysis.',
     ],
     interestsTitle: 'Areas of Interest',
     interests: [
@@ -139,12 +139,12 @@ export const portfolioContent = {
         role: 'Software Engineer',
         period: 'June 16, 2025 - Present',
         accomplishments: [
-          'Implemented OAuth2/JWT authentication and authorization for distributed backend services, integrating an external identity provider while preserving migration compatibility.',
-          'Built REST APIs for internal administration, with pagination, filtering, validation, and comprehensive unit tests.',
-          'Developed feature flags and configurable security middleware for safe, staged frontend and backend releases across environments.',
-          'Partnered with cross-functional teams to turn API specifications, sequence diagrams, and business requirements into production-ready implementations.',
-          'Improved code quality through refactoring, test coverage, deployment configuration, and targeted production fixes.',
-          'Contributed across the delivery lifecycle: requirements analysis, implementation, reviews, testing, QA support, and rollout.',
+          'Implemented OAuth2/JWT authentication and authorization for distributed backend services, integrating an external identity provider while keeping migration paths compatible.',
+          'Built REST APIs for internal administration with pagination, filtering, validation, and unit tests.',
+          'Added feature flags and configurable security middleware so frontend and backend releases can roll out by environment.',
+          'Worked with product and engineering partners to turn API specs, sequence diagrams, and requirements into shipped services.',
+          'Refactored code, raised test coverage, adjusted deployment config, and fixed production issues as they appeared.',
+          'Covered the delivery path end to end: requirements analysis, implementation, reviews, testing, QA support, and rollout.',
         ],
       },
       {
@@ -152,8 +152,8 @@ export const portfolioContent = {
         role: 'Software Development Intern',
         period: 'June 2024 - July 2024',
         accomplishments: [
-          'Led a team of interns building an Expo React Native inventory-tracking application used in 80+ power-plant inventory audit operations.',
-          'Delivered mobile automations that reduced device-acquisition costs by 40% by enabling low-cost Android phones for site inspections.',
+          'Led a team of interns on an Expo React Native inventory-tracking app used across 80+ power-plant inventory audit operations.',
+          'Shipped mobile automations that cut device-acquisition costs by 40% by running site inspections on low-cost Android phones.',
         ],
       },
     ],
@@ -161,23 +161,23 @@ export const portfolioContent = {
   projects: {
     eyebrow: '04 / Selected work',
     title: 'Projects',
-    highlightsLabel: 'Highlighted Features',
+    highlightsLabel: 'What shipped',
     bottomHighlight: 'Project Link',
     codeLabel: 'Project details',
     liveLabel: 'View project',
     entries: [
       {
         title: 'Atlas Knowledge Base',
-        category: 'Privacy-First AI & RAG Engine',
+        category: 'Self-hosted RAG workspace',
         visual: 'atlas',
         mark: 'AT',
         description:
-          'A privacy-first, self-hosted AI knowledge workspace and RAG engine. Upload large documents (up to 80MB), build vector indexes, and hold grounded conversations with verifiable source citations running 100% locally.',
+          'Self-hosted AI knowledge workspace and RAG engine. Upload documents up to 80MB, build vector indexes, and chat with citations that point back to source passages. Runs locally by default.',
         highlights: [
-          '100% Private & Self-Hosted: Zero data tracking using local Ollama models (Qwen & nomic-embed-text) or optional cloud providers.',
-          'Production RAG Engine: PostgreSQL pgvector store with HNSW indexing, chunking engine & workspace embedding identity guardrails.',
-          'Robust Spring Boot 3 Backend: Async background ingestion pipeline (PENDING/PROCESSING/COMPLETE/FAILED) with Flyway schema migrations.',
-          'Grounded Chat & Citations: Interactive chat with verifiable citations pointing directly to exact source passages.',
+          'Local-first by default: Ollama models (Qwen and nomic-embed-text) on your machine, with optional cloud providers when you choose them.',
+          'PostgreSQL pgvector store with HNSW indexing, document chunking, and workspace embedding identity checks.',
+          'Spring Boot 3 ingestion pipeline with PENDING / PROCESSING / COMPLETE / FAILED states and Flyway migrations.',
+          'Chat UI with citations that link to the exact source passages used in the answer.',
         ],
         technologies: ['Spring Boot 3', 'Java 21', 'Next.js', 'TypeScript', 'PostgreSQL', 'pgvector', 'Ollama', 'Docker'],
         link: 'https://github.com/nicknitride/atlas-knowledge-base-notebooklm-alt',
@@ -190,12 +190,12 @@ export const portfolioContent = {
         visual: 'fitness',
         mark: 'IF',
         description:
-          'Full-stack fitness platform featuring secure session authentication, daily meal and nutrition tracking, exercise logging, and data backup/restore capabilities.',
+          'Fitness web app for logging meals, workouts, and goals. Session auth, daily nutrition tracking, exercise history, and JSON backup/restore on a Docker Compose stack.',
         highlights: [
-          'Daily Nutrition & Meal Logging: Track calories, macronutrients (protein, carbs, fats), and search/add custom foods.',
-          'Workout & Exercise Tracking: Record completed routines with sets, repetitions, weights, distance, and duration metrics.',
-          'Dashboard Analytics & Profile Goals: Monitor daily target progress for calories, protein goals, weight, and height.',
-          'JSON Backup & Containerized Stack: Data import/export engine built with Docker Compose (Nginx UI, Express TS API, PostgreSQL).',
+          'Log calories and macros (protein, carbs, fats), and search or add custom foods.',
+          'Record routines with sets, reps, weight, distance, and duration.',
+          'Track daily targets for calories, protein, weight, and height on a profile dashboard.',
+          'Import/export JSON backups. Stack: Nginx UI, Express TypeScript API, PostgreSQL, Docker Compose.',
         ],
         technologies: ['React', 'TypeScript', 'Vite', 'Express.js', 'PostgreSQL', 'Docker', 'Tailwind CSS'],
         link: 'https://github.com/nicknitride/intellifit_project',
@@ -208,11 +208,11 @@ export const portfolioContent = {
         visual: 'health',
         mark: 'CP',
         description:
-          'A researched hardware and software pill-dispensing prototype designed to support aging populations safely and accessibly.',
+          'Hardware and software pill-dispensing prototype explored for older adults who need clearer, safer medication routines.',
         highlights: [
-          'Smart Medication Dispensing: Hardware & software prototype designed for elderly healthcare compliance.',
-          'Accessibility-First Design: High-contrast interface, visual prompts, and simplified user navigation.',
-          'User Research & Usability Testing: Developed through iterative user feedback and accessibility guidelines.',
+          'Hardware and software prototype aimed at medication compliance for older adults.',
+          'High-contrast UI, visual prompts, and simplified navigation for accessibility.',
+          'Iterated with user feedback and accessibility guidelines through usability testing.',
         ],
         technologies: ['Figma', 'User research', 'Usability testing', 'Accessibility'],
         link: 'https://canva.link/izu6aeqgo0q2hym',
@@ -280,9 +280,9 @@ export const portfolioContent = {
     ] as readonly Certification[],
   },
   contact: {
-    title: "Let's Work Together",
+    title: 'Open to software engineering roles',
     description:
-      'I am open to discussing software engineering opportunities and collaborative projects.',
+      'Open to software engineering roles and collaborative projects.',
     emailLabel: 'Email',
     footerMessage: 'Back to top',
     footer: `© ${new Date().getFullYear()} Nicholo Pardines. All rights reserved.`,

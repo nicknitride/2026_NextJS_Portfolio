@@ -49,39 +49,40 @@
 
 :root {
   color-scheme: dark;
-  --background: #0b1020;
-  --foreground: #f4f7fb;
-  --card: #121a2b;
-  --card-foreground: #f4f7fb;
-  --popover: #121a2b;
-  --popover-foreground: #f4f7fb;
-  --primary: #2dd4bf;
-  --primary-foreground: #0b1020;
-  --secondary: #18233a;
-  --secondary-foreground: #f4f7fb;
-  --muted: #18233a;
-  --muted-foreground: #a8b3c7;
-  --accent: #2dd4bf;
-  --accent-foreground: #0b1020;
-  --destructive: #ef4444;
-  --border: #26324a;
-  --input: #18233a;
-  --ring: #2dd4bf;
-  --chart-1: #2dd4bf;
-  --chart-2: #14b8a6;
-  --chart-3: #5eead4;
-  --chart-4: #99f6e4;
-  --chart-5: #a8b3c7;
+  --background: #1a1b26;
+  --foreground: #c0caf5;
+  --card: #24283b;
+  --card-foreground: #c0caf5;
+  --popover: #24283b;
+  --popover-foreground: #c0caf5;
+  --primary: #c0caf5;
+  --primary-foreground: #1a1b26;
+  --secondary: #16161e;
+  --secondary-foreground: #c0caf5;
+  --muted: #16161e;
+  --muted-foreground: #a9b1d6;
+  --accent: #7aa2f7;
+  --accent-foreground: #1a1b26;
+  --destructive: #f7768e;
+  --border: #3b4261;
+  --input: #16161e;
+  --ring: #7aa2f7;
+  --chart-1: #7aa2f7;
+  --chart-2: #7dcfff;
+  --chart-3: #89ddff;
+  --chart-4: #e0af68;
+  --chart-5: #a9b1d6;
   --radius: 0.875rem;
-  --sidebar: #121a2b;
-  --sidebar-foreground: #f4f7fb;
-  --sidebar-primary: #2dd4bf;
-  --sidebar-primary-foreground: #0b1020;
-  --sidebar-accent: #18233a;
-  --sidebar-accent-foreground: #f4f7fb;
-  --sidebar-border: #26324a;
-  --sidebar-ring: #2dd4bf;
-  --signal: #2dd4bf;
+  --sidebar: #24283b;
+  --sidebar-foreground: #c0caf5;
+  --sidebar-primary: #7aa2f7;
+  --sidebar-primary-foreground: #1a1b26;
+  --sidebar-accent: #16161e;
+  --sidebar-accent-foreground: #c0caf5;
+  --sidebar-border: #3b4261;
+  --sidebar-ring: #7aa2f7;
+  --signal: #7aa2f7;
+  --terminal-keyword: #7dcfff;
   --display-font: ui-rounded, "Avenir Next", "Segoe UI", sans-serif;
   --mono-font: var(--font-mono-face), "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
@@ -117,8 +118,9 @@
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(circle at 78% 12%, rgb(45 212 191 / 8%), transparent 26rem),
-    #0b1020;
+    radial-gradient(ellipse 55% 48% at 80% 12%, rgb(122 162 247 / 18%), transparent 70%),
+    radial-gradient(ellipse 50% 44% at 14% 84%, rgb(125 207 255 / 14%), transparent 72%),
+    #1a1b26;
   background-size: 100% 100%;
   pointer-events: none;
   z-index: -1;
@@ -130,9 +132,61 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.14;
+  opacity: 0.16;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.16'/%3E%3C/svg%3E");
   mix-blend-mode: soft-light;
+}
+
+/* Hero atmosphere: vignette under washes so light stays visible (no scanlines) */
+.hero-texture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+.hero-texture__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 78% 62% at 48% 38%,
+    transparent 20%,
+    rgb(26 27 38 / 55%) 100%
+  );
+}
+
+.hero-texture__wash {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.9;
+}
+
+.hero-texture__wash--blue {
+  top: -8%;
+  right: -6%;
+  width: min(52rem, 78vw);
+  height: min(40rem, 62vh);
+  background: rgb(122 162 247 / 42%);
+}
+
+.hero-texture__wash--cyan {
+  bottom: 4%;
+  left: -10%;
+  width: min(44rem, 70vw);
+  height: min(34rem, 52vh);
+  background: rgb(125 207 255 / 32%);
+}
+
+.hero-texture__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 .section-kicker {

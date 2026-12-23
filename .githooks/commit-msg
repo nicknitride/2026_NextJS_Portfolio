@@ -1,0 +1,15 @@
+#!/bin/sh
+# Strip Cursor agent Co-authored-by trailers injected into commit messages.
+# Compatible with macOS and Linux (no GNU/BSD sed -i differences).
+
+msg_file=$1
+if [ -z "$msg_file" ] || [ ! -f "$msg_file" ]; then
+  exit 0
+fi
+
+tmp_file="${msg_file}.strip-coauthor.$$"
+# Match common Cursor attribution forms; leave other Co-authored-by lines alone.
+grep -v -E '^[[:space:]]*Co-authored-by:[[:space:]]*Cursor[[:space:]]*<cursoragent@cursor\.com>[[:space:]]*$' \
+  "$msg_file" > "$tmp_file" && mv "$tmp_file" "$msg_file"
+rm -f "$tmp_file"
+exit 0

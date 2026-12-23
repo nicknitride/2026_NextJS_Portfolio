@@ -3,102 +3,170 @@
 import Image from 'next/image'
 import { portfolioContent } from '@/lib/portfolio-content'
 
+const visualClasses: Record<string, string> = {
+  atlas: 'from-teal-500/35 via-teal-800/25 to-slate-950',
+  fitness: 'from-teal-400/25 via-slate-800/40 to-slate-950',
+  health: 'from-cyan-500/25 via-slate-800/40 to-slate-950',
+  travel: 'from-sky-500/20 via-slate-800/40 to-slate-950',
+  deploy: 'from-teal-600/20 via-slate-800/40 to-slate-950',
+}
+
 export default function Projects() {
   const { projects } = portfolioContent
+  const visible = projects.entries.filter((project) => !project.isHidden)
+  const [featured, ...rest] = visible
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="px-6 py-20 sm:py-28">
-      <div className="max-w-6xl mx-auto">
-        <p className="section-kicker mb-3">04 / Selected work</p>
-        <h2 id="projects-title" className="mb-12 text-4xl font-bold tracking-tight sm:text-5xl">{projects.title}</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.entries.map((project) => (
-            !project.isHidden &&
-            <article
-              key={project.title}
-              className="group overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-black/20"
-            >
-              <div className={`relative h-48 overflow-hidden border-b border-border bg-gradient-to-br ${visualClasses[project.visual] || visualClasses.atlas}`}>
-                {project.image && (
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} project preview`}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover opacity-0 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
-                    unoptimized={typeof project.image === 'object' && project.image?.src?.endsWith('.gif')}
-                  />
-                )}
-                <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(rgba(244,247,251,0.11)_1px,transparent_1px),linear-gradient(90deg,rgba(244,247,251,0.11)_1px,transparent_1px)] [background-size:24px_24px]" />
-                <div className="absolute left-6 top-6 rounded-md border border-white/20 bg-background/50 px-3 py-2 font-mono text-xs text-white backdrop-blur-sm">{project.category}</div>
-                <div className="absolute -bottom-6 right-7 grid size-24 rotate-12 place-items-center rounded-2xl border border-white/15 bg-background/35 font-mono text-3xl font-bold text-white/90 backdrop-blur-sm transition-transform duration-300 group-hover:rotate-6">{visualMarks[project.visual] || '🚀'}</div>
-              </div>
+      <div className="mx-auto max-w-6xl">
+        <p className="section-kicker mb-3">{projects.eyebrow}</p>
+        <h2 id="projects-title" className="mb-12 text-4xl font-bold tracking-tight sm:text-5xl">
+          {projects.title}
+        </h2>
 
-              <div className="p-6">
-                <a href={project.link} target='_blank' rel="noopener noreferrer">
-                  <h3 className="text-xl font-semibold text-foreground mb-3 hover:text-accent transition-colors">
-                    {project.title}
+        {featured && (
+          <article className="mb-10 overflow-hidden rounded-xl border border-border bg-card">
+            <div
+              className={`relative min-h-56 overflow-hidden border-b border-border bg-gradient-to-br sm:min-h-72 ${visualClasses[featured.visual] || visualClasses.atlas}`}
+            >
+              {featured.image && (
+                <Image
+                  src={featured.image}
+                  alt={`${featured.title} project preview`}
+                  fill
+                  sizes="(min-width: 1024px) 72rem, 100vw"
+                  className="object-cover opacity-90"
+                  unoptimized={typeof featured.image === 'object' && featured.image?.src?.endsWith('.gif')}
+                  priority
+                />
+              )}
+              <div className="absolute left-6 top-6 rounded-md border border-border/80 bg-background/80 px-3 py-2 font-mono text-xs text-foreground">
+                {featured.category}
+              </div>
+              <div className="absolute bottom-6 right-6 grid size-14 place-items-center rounded-lg border border-border bg-background/85 font-mono text-sm font-bold text-accent">
+                {featured.mark}
+              </div>
+            </div>
+
+            <div className="grid gap-8 p-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:p-8">
+              <div>
+                <a
+                  href={featured.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  <h3 className="mb-3 text-2xl font-semibold text-foreground transition-colors hover:text-accent sm:text-3xl">
+                    {featured.title}
                   </h3>
                 </a>
+                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{featured.description}</p>
+                {featured.link && (
+                  <a
+                    href={featured.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--signal)] transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  >
+                    {projects.bottomHighlight}
+                  </a>
+                )}
+              </div>
 
-                <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-                  {project.description}
-                </p>
-
-                {project.highlights && project.highlights.length > 0 && (
-                  <div className="mb-6 rounded-lg bg-secondary/40 p-4 border border-border/60">
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent mb-2.5">Highlighted Features</p>
+              <div>
+                {featured.highlights && featured.highlights.length > 0 && (
+                  <div className="mb-6">
+                    <p className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                      {projects.highlightsLabel}
+                    </p>
                     <ul className="space-y-2 text-xs text-foreground/90">
-                      {project.highlights.map((highlight, hIdx) => (
-                        <li key={hIdx} className="flex items-start gap-2 leading-relaxed">
-                          <span className="text-accent shrink-0 select-none">▸</span>
+                      {featured.highlights.map((highlight) => (
+                        <li key={highlight} className="flex items-start gap-2 leading-relaxed">
+                          <span className="shrink-0 select-none text-accent">/</span>
                           <span>{highlight}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 )}
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIdx) => (
+                <div className="flex flex-wrap gap-2">
+                  {featured.technologies.map((tech) => (
                     <span
-                      key={techIdx}
-                      className="text-xs px-3 py-1 bg-accent/10 text-accent rounded-full border border-accent/20 font-mono"
+                      key={tech}
+                      className="rounded-md border border-border bg-secondary/50 px-2.5 py-1 font-mono text-xs text-muted-foreground"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-
-                {project.link && (
-                  <a href={project.link} target='_blank' rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--signal)] transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-                    <span aria-hidden="true">↗ {projects.bottomHighlight} </span>
-                  </a>
-                )}
               </div>
-            </article>
-          ))}
-        </div>
+            </div>
+          </article>
+        )}
+
+        {rest.length > 0 && (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {rest.map((project) => (
+              <article key={project.title} className="overflow-hidden rounded-xl border border-border bg-card">
+                <div
+                  className={`relative h-40 overflow-hidden border-b border-border bg-gradient-to-br ${visualClasses[project.visual] || visualClasses.atlas}`}
+                >
+                  {project.image && (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} project preview`}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover opacity-85"
+                      unoptimized={typeof project.image === 'object' && project.image?.src?.endsWith('.gif')}
+                    />
+                  )}
+                  <div className="absolute left-4 top-4 rounded-md border border-border/80 bg-background/80 px-2.5 py-1.5 font-mono text-[0.65rem] text-foreground">
+                    {project.category}
+                  </div>
+                  <div className="absolute bottom-4 right-4 grid size-10 place-items-center rounded-md border border-border bg-background/85 font-mono text-xs font-bold text-accent">
+                    {project.mark}
+                  </div>
+                </div>
+
+                <div className="p-5">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  >
+                    <h3 className="mb-2 text-lg font-semibold text-foreground transition-colors hover:text-accent">
+                      {project.title}
+                    </h3>
+                  </a>
+                  <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                  <div className="mb-4 flex flex-wrap gap-2">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-border bg-secondary/50 px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--signal)] transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    >
+                      {projects.bottomHighlight}
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
 }
-
-const visualClasses: Record<string, string> = {
-  atlas: 'from-emerald-500/60 via-teal-700/40 to-slate-950',
-  fitness: 'from-violet-500/60 via-indigo-600/40 to-slate-950',
-  health: 'from-teal-400/45 via-cyan-700/45 to-slate-950',
-  travel: 'from-sky-500/50 via-blue-700/40 to-slate-950',
-  deploy: 'from-fuchsia-500/45 via-violet-800/45 to-slate-950',
-}
-
-const visualMarks: Record<string, string> = {
-  atlas: '🗺️',
-  fitness: '🏋',
-  health: '💊',
-  travel: '✦',
-  deploy: '⌘',
-}
-

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { portfolioContent } from '@/lib/portfolio-content'
 
 export default function Certifications() {
@@ -10,45 +11,49 @@ export default function Certifications() {
         <h2 id="certifications-title" className="mb-12 text-4xl font-bold tracking-tight sm:text-5xl">
           {certifications.title}
         </h2>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <ul className="divide-y divide-border border-y border-border">
           {certifications.entries.map((certification) => (
-            <article key={certification.name} className="group relative overflow-hidden rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-black/20">
-              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--signal)]/80 to-transparent" />
-              <div className="flex items-start justify-between gap-4">
+            <li key={certification.name} className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 items-start gap-4">
+                {certification.badgeImage ? (
+                  <Image
+                    src={certification.badgeImage}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="size-12 shrink-0 object-contain"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="grid size-12 shrink-0 place-items-center rounded-lg border border-border bg-secondary font-mono text-[0.65rem] font-bold tracking-wide text-accent"
+                  >
+                    {certification.mark}
+                  </span>
+                )}
                 <div className="min-w-0">
-                  <p className="mb-3 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[var(--signal)]">Credential</p>
-                  <h3 className="text-2xl font-semibold tracking-tight text-foreground">{certification.name}</h3>
+                  <p className="mb-1 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[var(--signal)]">
+                    {certifications.credentialEyebrow}
+                  </p>
+                  <h3 className="text-xl font-semibold tracking-tight text-foreground">{certification.name}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {[certification.issuer, certification.issuedAt].filter(Boolean).join(' · ')}
+                  </p>
                 </div>
-                {certification.badge && <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent/10 text-2xl" aria-hidden="true">{certification.badge}</span>}
               </div>
-              {(certification.issuer || certification.issuedAt) && (
-                <dl className="mt-6 space-y-3 border-t border-border/80 pt-5 text-sm">
-                  {certification.issuer && (
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">{certifications.issuerLabel}</dt>
-                      <dd className="text-right font-medium text-foreground">{certification.issuer}</dd>
-                    </div>
-                  )}
-                  {certification.issuedAt && (
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">{certifications.issuedAtLabel}</dt>
-                      <dd className="text-right font-medium text-foreground">{certification.issuedAt}</dd>
-                    </div>
-                  )}
-                </dl>
-              )}
               {certification.credentialUrl && (
                 <a
                   href={certification.credentialUrl}
-                  target='_blank'
-                  className="mt-6 inline-flex rounded-sm font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--signal)] transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--signal)] transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
-                  {certifications.credentialLabel.replace('{name}', certification.name)} <span aria-hidden="true">→</span>
+                  {certifications.credentialLabel.replace('{name}', certification.name)}
                 </a>
               )}
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

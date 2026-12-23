@@ -1,0 +1,27 @@
+#!/bin/sh
+# Block push if any commit still carries Cursor Co-authored-by attribution.
+
+zero=0000000000000000000000000000000000000000
+pattern='^[[:space:]]*Co-authored-by:[[:space:]]*Cursor[[:space:]]*<cursoragent@cursor\.com>[[:space:]]*$'
+
+while read -r local_ref local_sha remote_ref remote_sha
+do
+  if [ -z "$local_sha" ] || [ "$local_sha" = "$zero" ]; then
+    continue
+  fi
+
+  if [ -z "$remote_sha" ] || [ "$remote_sha" = "$zero" ]; then
+    range=$local_sha
+  else
+    range="${remote_sha}..${local_sha}"
+  fi
+
+  if git log --format=%B "$range" 2>/dev/null | grep -Eiq "$pattern"; then
+    echo "pre-push: blocked — Cursor Co-authored-by trailer found in commits being pushed." >&2
+    echo "Strip the trailer (amend/rebase message), then push again." >&2
+    echo "Refs: $local_ref -> $remote_ref ($range)" >&2
+    exit 1
+  fi
+done
+
+exit 0

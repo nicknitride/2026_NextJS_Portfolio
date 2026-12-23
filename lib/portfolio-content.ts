@@ -63,7 +63,7 @@ export const portfolioContent = {
     headlineAccent: 'reliable systems',
     headlineAfter: ' for real-world products.',
     summary:
-      'Building secure, practical web solutions with React, TypeScript, and backend services.',
+      'Building secure, practical web solutions with React, TypeScript, and Java services.',
     specialties: ['OAuth / JWT', 'REST APIs', 'React + TypeScript'],
     terminal: {
       windowTitle: 'portfolio@main',

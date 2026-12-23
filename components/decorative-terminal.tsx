@@ -5,7 +5,7 @@ type Terminal = typeof portfolioContent.hero.terminal
 const toneClasses = {
   default: 'text-foreground',
   muted: 'text-muted-foreground',
-  accent: 'text-accent',
+  accent: 'text-[var(--terminal-keyword)]',
   success: 'text-[var(--signal)]',
 } as const
 
@@ -27,7 +27,7 @@ export default function DecorativeTerminal({ terminal }: { terminal: Terminal })
         {terminal.entries.map((entry) => (
           <div key={entry.command}>
             <p className="break-words text-foreground">
-              <span className="mr-2 text-accent">{terminal.prompt}</span>
+              <span className="mr-2 text-[var(--terminal-keyword)]">{terminal.prompt}</span>
               {entry.commandTokens.map((token, tokenIndex) => (
                 <span key={`${token.text}-${tokenIndex}`} className={toneClasses[token.tone]}>
                   {token.text}

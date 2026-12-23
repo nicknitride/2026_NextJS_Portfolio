@@ -2,30 +2,34 @@ import intelliFitImage from '@/assets/images/intellifit.png'
 import cognipillImage from '@/assets/images/cognipill.png'
 import atlasGif from '@/assets/images/atlas_demo_gif.gif'
 import kcnabadge from '@/assets/badges/KCNA_badge.png'
+import type { StaticImageData } from 'next/image'
 
 export type Certification = {
   name: string
   issuer?: string
   issuedAt?: string
   credentialUrl?: string
-  badge?: string
+  badgeImage?: StaticImageData
+  mark?: string
 }
 
 export type ProjectEntry = {
   title: string
   category: string
   visual: string
+  mark: string
   description: string
   highlights?: string[]
   technologies: readonly string[]
   link: string
-  image?: any
+  image?: StaticImageData
   isHidden?: boolean
 }
 
 export const portfolioContent = {
   heroComponent: {
-    herotext: 'N. Pardines 🐈',
+    herotext: 'N. Pardines',
+    monogram: 'NP',
   },
   person: {
     name: 'Nicholo Pardines',
@@ -36,15 +40,31 @@ export const portfolioContent = {
     title: 'Nicholo Pardines | Software Engineer',
     description: 'Portfolio of Nicholo Pardines, Software Engineer at GCash.',
   },
+  skipLink: 'Skip to content',
+  nav: {
+    ariaLabel: 'Primary navigation',
+    links: [
+      { href: '#about', label: 'About' },
+      { href: '#experience', label: 'Experience' },
+      { href: '#certifications', label: 'Certifications' },
+      { href: '#projects', label: 'Projects' },
+      { href: '#skills', label: 'Skills' },
+    ],
+  },
   navigation: {
     projects: 'View Projects',
-    linkedin: 'Let’s Connect',
+    linkedin: "Let's Connect",
+    linkedinUrl: 'https://www.linkedin.com/in/nicholo-pardines-303501364',
   },
   hero: {
     headingStart: 'Software Engineer @ GCash',
     upperText: 'Software Engineer | Spring Boot | React | Linux',
+    headlineBefore: 'Building ',
+    headlineAccent: 'reliable systems',
+    headlineAfter: ' for real-world products.',
     summary:
       'Building secure, practical web solutions with React, TypeScript, and backend services.',
+    specialties: ['OAuth / JWT', 'REST APIs', 'React + TypeScript'],
     terminal: {
       windowTitle: 'portfolio@main',
       prompt: '$',
@@ -96,6 +116,7 @@ export const portfolioContent = {
     },
   },
   about: {
+    eyebrow: '01 / Profile',
     title: 'About',
     paragraphs: [
       'My work centers around building maintainable web applications and backend systems with a focus on security, scalability, and practical business requirements.',
@@ -110,6 +131,7 @@ export const portfolioContent = {
     ],
   },
   experience: {
+    eyebrow: '02 / Track record',
     title: 'Experience',
     entries: [
       {
@@ -137,7 +159,9 @@ export const portfolioContent = {
     ],
   },
   projects: {
+    eyebrow: '04 / Selected work',
     title: 'Projects',
+    highlightsLabel: 'Highlighted Features',
     bottomHighlight: 'Project Link',
     codeLabel: 'Project details',
     liveLabel: 'View project',
@@ -146,13 +170,14 @@ export const portfolioContent = {
         title: 'Atlas Knowledge Base',
         category: 'Privacy-First AI & RAG Engine',
         visual: 'atlas',
+        mark: 'AT',
         description:
           'A privacy-first, self-hosted AI knowledge workspace and RAG engine. Upload large documents (up to 80MB), build vector indexes, and hold grounded conversations with verifiable source citations running 100% locally.',
         highlights: [
-          '🔒 100% Private & Self-Hosted: Zero data tracking using local Ollama models (Qwen & nomic-embed-text) or optional cloud providers.',
-          '🧠 Production RAG Engine: PostgreSQL pgvector store with HNSW indexing, chunking engine & workspace embedding identity guardrails.',
-          '🏗️ Robust Spring Boot 3 Backend: Async background ingestion pipeline (PENDING/PROCESSING/COMPLETE/FAILED) with Flyway schema migrations.',
-          '💬 Grounded Chat & Citations: Interactive chat with verifiable citations pointing directly to exact source passages.',
+          '100% Private & Self-Hosted: Zero data tracking using local Ollama models (Qwen & nomic-embed-text) or optional cloud providers.',
+          'Production RAG Engine: PostgreSQL pgvector store with HNSW indexing, chunking engine & workspace embedding identity guardrails.',
+          'Robust Spring Boot 3 Backend: Async background ingestion pipeline (PENDING/PROCESSING/COMPLETE/FAILED) with Flyway schema migrations.',
+          'Grounded Chat & Citations: Interactive chat with verifiable citations pointing directly to exact source passages.',
         ],
         technologies: ['Spring Boot 3', 'Java 21', 'Next.js', 'TypeScript', 'PostgreSQL', 'pgvector', 'Ollama', 'Docker'],
         link: 'https://github.com/nicknitride/atlas-knowledge-base-notebooklm-alt',
@@ -163,39 +188,42 @@ export const portfolioContent = {
         title: 'IntelliFit',
         category: 'Full-stack web application',
         visual: 'fitness',
+        mark: 'IF',
         description:
           'Full-stack fitness platform featuring secure session authentication, daily meal and nutrition tracking, exercise logging, and data backup/restore capabilities.',
         highlights: [
-          '🥗 Daily Nutrition & Meal Logging: Track calories, macronutrients (protein, carbs, fats), and search/add custom foods.',
-          '🏋️ Workout & Exercise Tracking: Record completed routines with sets, repetitions, weights, distance, and duration metrics.',
-          '📊 Dashboard Analytics & Profile Goals: Monitor daily target progress for calories, protein goals, weight, and height.',
-          '💾 JSON Backup & Containerized Stack: Data import/export engine built with Docker Compose (Nginx UI, Express TS API, PostgreSQL).',
+          'Daily Nutrition & Meal Logging: Track calories, macronutrients (protein, carbs, fats), and search/add custom foods.',
+          'Workout & Exercise Tracking: Record completed routines with sets, repetitions, weights, distance, and duration metrics.',
+          'Dashboard Analytics & Profile Goals: Monitor daily target progress for calories, protein goals, weight, and height.',
+          'JSON Backup & Containerized Stack: Data import/export engine built with Docker Compose (Nginx UI, Express TS API, PostgreSQL).',
         ],
         technologies: ['React', 'TypeScript', 'Vite', 'Express.js', 'PostgreSQL', 'Docker', 'Tailwind CSS'],
         link: 'https://github.com/nicknitride/intellifit_project',
         image: intelliFitImage,
-        isHidden: false
+        isHidden: false,
       },
       {
         title: 'CogniPill',
         category: 'Research & hardware prototype',
         visual: 'health',
+        mark: 'CP',
         description:
           'A researched hardware and software pill-dispensing prototype designed to support aging populations safely and accessibly.',
         highlights: [
-          '💊 Smart Medication Dispensing: Hardware & software prototype designed for elderly healthcare compliance.',
-          '♿ Accessibility-First Design: High-contrast interface, visual prompts, and simplified user navigation.',
-          '📋 User Research & Usability Testing: Developed through iterative user feedback and accessibility guidelines.',
+          'Smart Medication Dispensing: Hardware & software prototype designed for elderly healthcare compliance.',
+          'Accessibility-First Design: High-contrast interface, visual prompts, and simplified user navigation.',
+          'User Research & Usability Testing: Developed through iterative user feedback and accessibility guidelines.',
         ],
         technologies: ['Figma', 'User research', 'Usability testing', 'Accessibility'],
         link: 'https://canva.link/izu6aeqgo0q2hym',
         image: cognipillImage,
-        isHidden: false
+        isHidden: false,
       },
       {
         title: 'Airline Ticket System',
         category: 'Web application',
         visual: 'travel',
+        mark: 'AL',
         description:
           'A Django-based airline ticket system built as part of a Python web-development course.',
         technologies: ['Python', 'Django'],
@@ -206,6 +234,7 @@ export const portfolioContent = {
         title: 'Dockerized Portfolio Site',
         category: 'Developer experience',
         visual: 'deploy',
+        mark: 'DX',
         description:
           'A personal portfolio site packaged for repeatable deployment using Docker.',
         technologies: ['Docker', 'Web deployment'],
@@ -215,6 +244,7 @@ export const portfolioContent = {
     ],
   },
   skills: {
+    eyebrow: '05 / Toolkit',
     title: 'Technical Skills',
     categories: [
       { category: 'Languages', skills: ['TypeScript', 'Python', 'Java', 'Bash'] },
@@ -226,12 +256,27 @@ export const portfolioContent = {
   certifications: {
     eyebrow: '03 / Credentials',
     title: 'Certifications',
+    credentialEyebrow: 'Credential',
     issuerLabel: 'Issued by',
     issuedAtLabel: 'Issued',
     credentialLabel: 'View {name} credential',
     entries: [
-      { name: 'OCA 8', issuedAt: '2025', issuer: 'Oracle', badge: '☕️', credentialUrl: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=B7BB67DE24C8FDEE4E0B1B27E99ACD24661165BEEC432C9AC1C98C9817CF9206' },
-      { name: 'KCNA', issuedAt: '2025', issuer: 'The Linux Foundation', badge: '🐧', credentialUrl: 'https://www.credly.com/badges/6b6f01a9-3075-42cf-9097-47f4a1036982' },
+      {
+        name: 'OCA 8',
+        issuedAt: '2025',
+        issuer: 'Oracle',
+        mark: 'OCA',
+        credentialUrl:
+          'https://catalog-education.oracle.com/ords/certview/sharebadge?id=B7BB67DE24C8FDEE4E0B1B27E99ACD24661165BEEC432C9AC1C98C9817CF9206',
+      },
+      {
+        name: 'KCNA',
+        issuedAt: '2025',
+        issuer: 'The Linux Foundation',
+        mark: 'KCNA',
+        badgeImage: kcnabadge,
+        credentialUrl: 'https://www.credly.com/badges/6b6f01a9-3075-42cf-9097-47f4a1036982',
+      },
     ] as readonly Certification[],
   },
   contact: {
@@ -239,7 +284,7 @@ export const portfolioContent = {
     description:
       'I am open to discussing software engineering opportunities and collaborative projects.',
     emailLabel: 'Email',
-    footerMessage: 'Back to top ↑',
+    footerMessage: 'Back to top',
     footer: `© ${new Date().getFullYear()} Nicholo Pardines. All rights reserved.`,
   },
 } as const

@@ -7,30 +7,31 @@ export default function Skills() {
 
   return (
     <section id="skills" aria-labelledby="skills-title" className="px-6 py-20 sm:py-28">
-      <div className="max-w-4xl mx-auto">
-        <p className="section-kicker mb-3">05 / Toolkit</p>
-        <h2 id="skills-title" className="mb-12 text-4xl font-bold tracking-tight sm:text-5xl">{skills.title}</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="mx-auto max-w-4xl">
+        <p className="section-kicker mb-3">{skills.eyebrow}</p>
+        <h2 id="skills-title" className="mb-12 text-4xl font-bold tracking-tight sm:text-5xl">
+          {skills.title}
+        </h2>
+
+        <dl className="space-y-8">
           {skills.categories.map((category) => (
-            <article key={category.category} className="rounded-xl border border-border bg-card p-6">
-              <h3 className="text-lg font-semibold text-accent mb-4">
+            <div key={category.category} className="border-b border-border pb-8 last:border-b-0 last:pb-0">
+              <dt className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 {category.category}
-              </h3>
-              <div className="space-y-2">
-                {category.skills.map((skill, skillIdx) => (
-                  <div
-                    key={skillIdx}
-                    className="flex items-center gap-3 text-muted-foreground"
+              </dt>
+              <dd className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-md border border-border bg-secondary/40 px-3 py-1.5 font-mono text-sm text-foreground"
                   >
-                    <span aria-hidden="true" className="text-[var(--signal)]">▹</span>
-                    <span>{skill}</span>
-                  </div>
+                    {skill}
+                  </span>
                 ))}
-              </div>
-            </article>
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   )

@@ -15,12 +15,12 @@ Never add Cursor (or any AI agent) as a git co-author. Commits and PRs must be a
 git config core.hooksPath .githooks
 ```
 
-2. Do **not** pass `--trailer` with any Cursor / `cursoragent@cursor.com` co-author.
-3. Do **not** put `Co-authored-by: Cursor <...>` in the commit message body.
-4. After `git commit`, verify the tip has no Cursor trailer:
+2. Do **not** pass `--trailer` with any `cursoragent@cursor.com` co-author (display name may be Cursor, Grok Build, etc.).
+3. Do **not** put `Co-authored-by: … <cursoragent@cursor.com>` in the commit message body.
+4. After `git commit`, verify the tip has no agent trailer:
 
 ```bash
-git log -1 --format=%B | grep -i 'Co-authored-by:.*Cursor' && echo FAIL || echo OK
+git log -1 --format=%B | grep -i 'Co-authored-by:.*cursoragent@cursor\.com' && echo FAIL || echo OK
 ```
 
 If the trailer is present, remove it with a **new** commit rewrite only when amend rules allow (unpushed, this session’s commit); otherwise use `git commit --amend` only under those same user-approved amend conditions, or rewrite the message without the trailer before pushing.
@@ -35,7 +35,7 @@ If the trailer is present, remove it with a **new** commit rewrite only when ame
 
 | Hook | Role |
 |------|------|
-| `.githooks/commit-msg` | Strips `Co-authored-by: Cursor <cursoragent@cursor.com>` from the message file |
+| `.githooks/commit-msg` | Strips any `Co-authored-by: … <cursoragent@cursor.com>` from the message file |
 | `.githooks/pre-push` | Blocks push if any commit in the push range still has that trailer |
 
 These hooks are the source of truth when tooling injects attribution after the agent’s command. Keep them executable and prefer them over relying on IDE attribution settings alone.

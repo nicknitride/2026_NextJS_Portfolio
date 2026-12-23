@@ -8,8 +8,9 @@ if [ -z "$msg_file" ] || [ ! -f "$msg_file" ]; then
 fi
 
 tmp_file="${msg_file}.strip-coauthor.$$"
-# Match common Cursor attribution forms; leave other Co-authored-by lines alone.
-grep -v -E '^[[:space:]]*Co-authored-by:[[:space:]]*Cursor[[:space:]]*<cursoragent@cursor\.com>[[:space:]]*$' \
+# Strip any Co-authored-by using cursoragent@cursor.com (name may be Cursor, Grok Build, etc.).
+# Leave other human Co-authored-by lines alone.
+grep -v -Ei '^[[:space:]]*Co-authored-by:.*<cursoragent@cursor\.com>[[:space:]]*$' \
   "$msg_file" > "$tmp_file" && mv "$tmp_file" "$msg_file"
 rm -f "$tmp_file"
 exit 0
